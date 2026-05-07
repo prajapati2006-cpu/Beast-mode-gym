@@ -122,7 +122,11 @@ const usps = [
   "12,000 sq ft Premium Floor",
   "International Certified Trainers",
   "Free Nutrition & Diet Planning",
-  "Pune's #1 Gym Since 2017"
+  "Pune's #1 Gym Since 2017",
+  "State-of-the-Art Equipment",
+  "CrossFit & Functional Zones",
+  "Hygienic Showers & Lockers",
+  "Dedicated Member Community"
 ];
 
 const testimonials = [
@@ -365,7 +369,7 @@ function Stats() {
         ["Since", client.yearOpened, "", "Years of Excellence"],
         ["", 1200, "+", "Happy Members"],
         ["", 10, "+", "Certified Experts"],
-        ["", 9, "", "Services Offered"]
+        ["", services.length, "", "Services Offered"]
       ].map(([prefix, number, suffix, label]) => (
         <motion.div className="stat" variants={item} key={label as string}>
           <strong>
@@ -486,10 +490,26 @@ function Pricing() {
 
 function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+
   useEffect(() => {
-    const timer = setInterval(() => setIndex((i) => (i + 1) % testimonials.length), 4000);
+    const timer = setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % testimonials.length);
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
+
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.targetTouches[0].clientX);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStart === null) return;
+    const diff = touchStart - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) setIndex((i) => (i + 1) % testimonials.length);
+      else setIndex((i) => (i - 1 + testimonials.length) % testimonials.length);
+    }
+    setTouchStart(null);
+  };
+
   const visible = useMemo(() => [...testimonials, ...testimonials].slice(index, index + 3), [index]);
   return (
     <motion.section className="section testimonials" variants={section} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }}>
@@ -520,9 +540,9 @@ function Testimonials() {
             </div>
           </div>
         </motion.aside>
-        <div className="testimonial-track">
+        <div className="testimonial-track" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
           {visible.map(([name, duration, text]) => (
-            <motion.article className="testimonial-card glass-card" variants={item} initial={false} animate="show" key={`${name}-${index}`}>
+            <motion.article layout className="testimonial-card glass-card" variants={item} initial={false} animate="show" key={`${name}-${index}`}>
               <div className="avatar">{name.charAt(0)}</div>
               <div className="stars">{Array.from({ length: 5 }, (_, i) => <Star key={i} size={16} fill="currentColor" />)}</div>
               <p>{text}</p>
@@ -607,12 +627,12 @@ function Location() {
         <GhostButton href={directionsUrl}>Get Directions <ArrowRight size={18} /></GhostButton>
       </div>
       <div className="map-wrap">
-        <a className="map-click-layer" href={directionsUrl} target="_blank" rel="noreferrer" aria-label="Open Beast Mode Gym directions in Google Maps" />
+        <a className="map-click-layer" href={directionsUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Beast Mode Gym directions in Google Maps" />
         <div className="map-card">
           <strong>Beast Mode Gym</strong>
           <span><Star size={14} fill="currentColor" /> 4.9 rating</span>
           <em>Open Now</em>
-          <a href={directionsUrl} target="_blank" rel="noreferrer">Get Directions</a>
+          <a href={directionsUrl} target="_blank" rel="noopener noreferrer">Get Directions</a>
         </div>
         <iframe
           title="Beast Mode Gym location"

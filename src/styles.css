@@ -199,6 +199,7 @@ p {
   font-size: 14px;
   font-weight: 800;
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
 }
 
 .btn:hover {
@@ -473,10 +474,15 @@ p {
 .service-card {
   overflow: hidden;
   min-height: 360px;
-  padding: 0;
-  border-radius: 8px;
+  padding: 16px;
+  border-radius: 12px;
   background-color: var(--bg-card);
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: transform;
 }
 
 .service-card:hover,
@@ -499,7 +505,9 @@ p {
 
 .service-media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
   overflow: hidden;
   background: #151515;
 }
@@ -524,7 +532,10 @@ p {
 }
 
 .service-body {
-  padding: 22px;
+  padding: 22px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .service-card p {
@@ -585,6 +596,7 @@ p {
   object-fit: cover;
   background: linear-gradient(110deg, #181818, #242424, #181818);
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.36);
+  will-change: transform, filter;
 }
 
 .about-main {
